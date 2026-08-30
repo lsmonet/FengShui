@@ -18,6 +18,10 @@ Thumbs.db
 .zcode/
 tools/y.txt
 
+# 本机推送脚本(读取凭据管理器,不入库)
+tools/push_with_desktop_token.ps1
+tools/fetch_remote.ps1
+
 # 构建产物
 *.apk
 *.aab
