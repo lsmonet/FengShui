@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 罗盘外盘 -->
+    <path
+        android:fillColor="#E8D9B5"
+        android:pathData="M54,54m-26,0a26,26 0,1 1,52 0a26,26 0,1 1,-52 0" />
+    <path
+        android:fillColor="#1B3A2F"
+        android:pathData="M54,54m-21,0a21,21 0,1 1,42 0a21,21 0,1 1,-42 0" />
+    <!-- 指针:南(红)北(黑) -->
+    <path
+        android:fillColor="#C8442C"
+        android:pathData="M54,34L61,54L54,49L47,54Z" />
+    <path
+        android:fillColor="#E8D9B5"
+        android:pathData="M54,74L47,54L54,59L61,54Z" />
+    <path
+        android:fillColor="#E8D9B5"
+        android:pathData="M54,54m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0" />
+</vector>

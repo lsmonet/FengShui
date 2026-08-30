@@ -1,0 +1,187 @@
+{
+  "$schema_note": "阴宅三合规则库骨架 v0.1。度数为罗盘磁方位角(北=0,顺时针)。对应文档 docs/01-阴宅风水理论与规则库.md。",
+  "version": "0.1.0",
+  "school": "sanhe",
+  "disclaimer": "传统文化知识整理,仅供研究参考,不构成任何决策依据",
+
+  "mountains24": [
+    { "name": "子", "from": 352.5, "to": 7.5,  "center": 0,   "trigram": "坎", "element": "水" },
+    { "name": "癸", "from": 7.5,   "to": 22.5, "center": 15,  "trigram": "坎", "element": "水" },
+    { "name": "丑", "from": 22.5,  "to": 37.5, "center": 30,  "trigram": "艮", "element": "土" },
+    { "name": "艮", "from": 37.5,  "to": 52.5, "center": 45,  "trigram": "艮", "element": "土" },
+    { "name": "寅", "from": 52.5,  "to": 67.5, "center": 60,  "trigram": "艮", "element": "木" },
+    { "name": "甲", "from": 67.5,  "to": 82.5, "center": 75,  "trigram": "震", "element": "木" },
+    { "name": "卯", "from": 82.5,  "to": 97.5, "center": 90,  "trigram": "震", "element": "木" },
+    { "name": "乙", "from": 97.5,  "to": 112.5, "center": 105, "trigram": "震", "element": "木" },
+    { "name": "辰", "from": 112.5, "to": 127.5, "center": 120, "trigram": "巽", "element": "土" },
+    { "name": "巽", "from": 127.5, "to": 142.5, "center": 135, "trigram": "巽", "element": "木" },
+    { "name": "巳", "from": 142.5, "to": 157.5, "center": 150, "trigram": "巽", "element": "火" },
+    { "name": "丙", "from": 157.5, "to": 172.5, "center": 165, "trigram": "离", "element": "火" },
+    { "name": "午", "from": 172.5, "to": 187.5, "center": 180, "trigram": "离", "element": "火" },
+    { "name": "丁", "from": 187.5, "to": 202.5, "center": 195, "trigram": "离", "element": "火" },
+    { "name": "未", "from": 202.5, "to": 217.5, "center": 210, "trigram": "坤", "element": "土" },
+    { "name": "坤", "from": 217.5, "to": 232.5, "center": 225, "trigram": "坤", "element": "土" },
+    { "name": "申", "from": 232.5, "to": 247.5, "center": 240, "trigram": "坤", "element": "金" },
+    { "name": "庚", "from": 247.5, "to": 262.5, "center": 255, "trigram": "兑", "element": "金" },
+    { "name": "酉", "from": 262.5, "to": 277.5, "center": 270, "trigram": "兑", "element": "金" },
+    { "name": "辛", "from": 277.5, "to": 292.5, "center": 285, "trigram": "兑", "element": "金" },
+    { "name": "戌", "from": 292.5, "to": 307.5, "center": 300, "trigram": "乾", "element": "土" },
+    { "name": "乾", "from": 307.5, "to": 322.5, "center": 315, "trigram": "乾", "element": "金" },
+    { "name": "亥", "from": 322.5, "to": 337.5, "center": 330, "trigram": "乾", "element": "水" },
+    { "name": "壬", "from": 337.5, "to": 352.5, "center": 345, "trigram": "坎", "element": "水" }
+  ],
+
+  "emptyWang": {
+    "boundaryToleranceDeg": 0.5,
+    "majorLines": {
+      "comment": "卦与卦交界=大空亡(出卦),大凶。8 条线,度数为线的方位角",
+      "lines": [22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5],
+      "pairs": ["癸|丑", "寅|甲", "乙|辰", "巳|丙", "丁|未", "申|庚", "辛|戌", "亥|壬"]
+    },
+    "minorLines": "其余 16 条同卦内两山交界=小空亡(骑缝),大凶。由 mountains24 区间边界自动生成,无需枚举"
+  },
+
+  "inclination": {
+    "comment": "兼向判定:|偏角|<=3 正向; 3~6 兼向; >6 严重兼线。可兼表待校对(TODO)",
+    "zhengDeg": 3.0,
+    "jianDeg": 6.0,
+    "keJianTable": null
+  },
+
+  "threeHarmony": {
+    "comment": "四大局。定局:水口(去水)所在山命中 waterExitMapping 之局;否则提示非正库水口。十二宫每宫辖两山,自长生顺布。",
+    "waterExitMapping": {
+      "乙辰": "水局",
+      "辛戌": "火局",
+      "癸丑": "金局",
+      "丁未": "木局"
+    },
+    "palaces": {
+      "水局": {
+        "sanHe": "申子辰", "growth": "申",
+        "长生": ["坤", "申"], "沐浴": ["庚", "酉"], "冠带": ["辛", "戌"],
+        "临官": ["乾", "亥"], "帝旺": ["壬", "子"], "衰": ["癸", "丑"],
+        "病": ["艮", "寅"], "死": ["甲", "卯"], "墓": ["乙", "辰"],
+        "绝": ["巽", "巳"], "胎": ["丙", "午"], "养": ["丁", "未"]
+      },
+      "火局": {
+        "sanHe": "寅午戌", "growth": "寅",
+        "长生": ["艮", "寅"], "沐浴": ["甲", "卯"], "冠带": ["乙", "辰"],
+        "临官": ["巽", "巳"], "帝旺": ["丙", "午"], "衰": ["丁", "未"],
+        "病": ["坤", "申"], "死": ["庚", "酉"], "墓": ["辛", "戌"],
+        "绝": ["乾", "亥"], "胎": ["壬", "子"], "养": ["癸", "丑"]
+      },
+      "木局": {
+        "sanHe": "亥卯未", "growth": "亥",
+        "长生": ["乾", "亥"], "沐浴": ["壬", "子"], "冠带": ["癸", "丑"],
+        "临官": ["艮", "寅"], "帝旺": ["甲", "卯"], "衰": ["乙", "辰"],
+        "病": ["巽", "巳"], "死": ["丙", "午"], "墓": ["丁", "未"],
+        "绝": ["坤", "申"], "胎": ["庚", "酉"], "养": ["辛", "戌"]
+      },
+      "金局": {
+        "sanHe": "巳酉丑", "growth": "巳",
+        "长生": ["巽", "巳"], "沐浴": ["丙", "午"], "冠带": ["丁", "未"],
+        "临官": ["坤", "申"], "帝旺": ["庚", "酉"], "衰": ["辛", "戌"],
+        "病": ["乾", "亥"], "死": ["壬", "子"], "墓": ["癸", "丑"],
+        "绝": ["艮", "寅"], "胎": ["甲", "卯"], "养": ["乙", "辰"]
+      }
+    },
+    "waterJudgment": {
+      "goodInPalaces": ["长生", "临官", "帝旺"],
+      "goodOutPalaces": ["衰", "病", "死", "墓", "绝", "胎", "养"],
+      "badOutPalaces": ["长生", "临官", "帝旺"],
+      "badInPalaces": ["病", "死", "墓", "绝"]
+    }
+  },
+
+  "yellowSprings": {
+    "comment": "杀人黄泉,以向论,该方见水即触发。另有救贫黄泉同向反断(派系分歧,注释保留)",
+    "verse": "庚丁坤上是黄泉,乙丙须防巽水先,甲癸向中忧见艮,辛壬水路怕当乾",
+    "rules": [
+      { "facings": ["庚", "丁"], "forbiddenWaterMountain": "坤" },
+      { "facings": ["乙", "丙"], "forbiddenWaterMountain": "巽" },
+      { "facings": ["甲", "癸"], "forbiddenWaterMountain": "艮" },
+      { "facings": ["辛", "壬"], "forbiddenWaterMountain": "乾" }
+    ]
+  },
+
+  "eightSha": {
+    "comment": "坐山所属卦,忌该方见水或尖砂冲射。口诀:坎龙坤兔震山猴,巽鸡乾马兑蛇头,艮虎离猪为八煞",
+    "rules": [
+      { "sittingTrigram": "坎", "forbiddenMountain": "辰" },
+      { "sittingTrigram": "坤", "forbiddenMountain": "卯" },
+      { "sittingTrigram": "震", "forbiddenMountain": "申" },
+      { "sittingTrigram": "巽", "forbiddenMountain": "酉" },
+      { "sittingTrigram": "乾", "forbiddenMountain": "午" },
+      { "sittingTrigram": "兑", "forbiddenMountain": "巳" },
+      { "sittingTrigram": "艮", "forbiddenMountain": "寅" },
+      { "sittingTrigram": "离", "forbiddenMountain": "亥" }
+    ]
+  },
+
+  "shaAnalysis": {
+    "comment": "拨砂:坐山五行 vs 砂峰五行(默认正五行,可切换)",
+    "elementSystem": "zheng",
+    "relations": [
+      { "relation": "sandGrowsSitting",   "name": "食神砂", "verdict": "吉" },
+      { "relation": "same",               "name": "旺砂",   "verdict": "吉" },
+      { "relation": "sittingOvercomesSand", "name": "财砂", "verdict": "吉" },
+      { "relation": "sittingGrowsSand",   "name": "泄砂",   "verdict": "半吉" },
+      { "relation": "sandOvercomesSitting", "name": "煞砂", "verdict": "凶" }
+    ],
+    "aggregate": { "shaSandAlert": 1, "xieSandAlert": 3 }
+  },
+
+  "formRules": [
+    { "id": "L1", "category": "dragon", "name": "玄武无靠",   "severity": 2, "question": "坟后方空旷无山丘或高地依托,或后侧地势更低", "explanation": "后方为玄武方,无靠则气无所承,穴场孤立", "remedy": "后方培土堆靠" },
+    { "id": "L2", "category": "dragon", "name": "来龙陡泻",   "severity": 2, "question": "后方坡直冲坟位,中间无缓冲平台", "explanation": "脉气急泻不下,坡冲为煞", "remedy": null },
+    { "id": "L3", "category": "dragon", "name": "孤山独露",   "severity": 2, "question": "四野平坦唯此一处隆起,无从龙护卫", "explanation": "孤山无护卫,《葬书》五不葬之独山", "remedy": null },
+    { "id": "L4", "category": "point",  "name": "穴场积水",   "severity": 3, "question": "坟地低洼,雨后积水或常年潮湿(泡水)", "explanation": "泡水浸棺为阴宅大忌,湿气伤骨", "remedy": "排水、垫高" },
+    { "id": "L5", "category": "point",  "name": "坟体破损",   "severity": 2, "question": "碑裂、坟塌、鼠洞、明显裂缝", "explanation": "坟体破损即气泄,亦主后人不安", "remedy": "及时修缮" },
+    { "id": "L6", "category": "point",  "name": "草木枯死",   "severity": 2, "question": "坟周草木大面积枯黄衰败", "explanation": "草木荣枯为地气盛衰之外象", "remedy": "清理补种" },
+    { "id": "L7", "category": "point",  "name": "树根穿棺",   "severity": 2, "question": "大树紧贴坟体,根系侵入", "explanation": "根系穿棺扰骸", "remedy": "移除近根之树" },
+    { "id": "L8", "category": "point",  "name": "童山",       "severity": 2, "question": "所在山体寸草不生", "explanation": "《葬书》五不葬:童断石过独,童山无气", "remedy": null },
+    { "id": "L9", "category": "point",  "name": "石山乱石",   "severity": 1, "question": "坟周大石嶙峋裸露", "explanation": "石山气刚不润,五不葬之一", "remedy": null },
+    { "id": "S1", "category": "sand",   "name": "青龙低陷",   "severity": 2, "question": "左方低洼凹陷或无护", "explanation": "青龙主长房,低陷则护不周", "remedy": null },
+    { "id": "S2", "category": "sand",   "name": "白虎高压",   "severity": 2, "question": "右方山丘或建筑明显高于左方且逼近", "explanation": "白虎高压为常见凶象,主不对等欺压", "remedy": null },
+    { "id": "S3", "category": "sand",   "name": "白虎开口",   "severity": 2, "question": "右方有深坑、开挖、采石", "explanation": "虎口张则凶动", "remedy": null },
+    { "id": "S4", "category": "sand",   "name": "朱雀反背",   "severity": 1, "question": "前方地形反弓外走,无案山", "explanation": "朱雀无情则气不聚于前", "remedy": null },
+    { "id": "S5", "category": "sand",   "name": "案山逼压",   "severity": 1, "question": "前方近案过高逼近", "explanation": "案高压穴,明堂受迫", "remedy": null },
+    { "id": "S6", "category": "sand",   "name": "龙虎不全",   "severity": 2, "question": "左右两侧全无护砂", "explanation": "无砂则孤,凹风吹穴", "remedy": null },
+    { "id": "W1", "category": "water",  "name": "水直冲",     "severity": 3, "question": "河流或道路正对坟直冲而来", "explanation": "直冲为煞,当面射胁", "remedy": "植树或砌挡" },
+    { "id": "W2", "category": "water",  "name": "反弓水",     "severity": 2, "question": "水路呈反弓背向坟场", "explanation": "反弓无情,气随水去", "remedy": null },
+    { "id": "W3", "category": "water",  "name": "割脚水",     "severity": 2, "question": "水流紧贴坟场根部冲刷", "explanation": "割脚则根基受浸", "remedy": null },
+    { "id": "W4", "category": "water",  "name": "淋头水",     "severity": 2, "question": "上方高处水直淋而下", "explanation": "淋头湿穴,气化水殃", "remedy": null },
+    { "id": "W5", "category": "mingtang", "name": "明堂旷荡", "severity": 1, "question": "前方过于空旷无收", "explanation": "旷荡则风吹气散", "remedy": null },
+    { "id": "W6", "category": "mingtang", "name": "明堂逼窄", "severity": 1, "question": "前方狭窄压抑", "explanation": "局促则穴不显,发展受限", "remedy": null },
+    { "id": "W7", "category": "mingtang", "name": "明堂倾泻", "severity": 1, "question": "前方地势层层下斜不聚", "explanation": "堂倾则气随势走", "remedy": null },
+    { "id": "M1", "category": "modern", "name": "路冲",       "severity": 2, "question": "道路直冲坟场", "explanation": "现代路冲同水冲之理", "remedy": "植树缓冲" },
+    { "id": "M2", "category": "modern", "name": "高压煞",     "severity": 2, "question": "高压线、变压器、信号塔近距离", "explanation": "电磁场扰气,亦为形煞", "remedy": null },
+    { "id": "M3", "category": "modern", "name": "剪刀煞",     "severity": 1, "question": "交叉路口呈剪刀状对冲", "explanation": "两路夹剪,煞形锋利", "remedy": null },
+    { "id": "M4", "category": "modern", "name": "污煞",       "severity": 1, "question": "邻垃圾站、污水处理、持续噪声源", "explanation": "秽气浊声扰穴场清宁", "remedy": null },
+    { "id": "M5", "category": "modern", "name": "深坑煞",     "severity": 1, "question": "坟前近处有深坑、井、塘", "explanation": "堂前陷坑,气堕不聚", "remedy": null }
+  ],
+
+  "scoring": {
+    "base": 100,
+    "penalty": { "3": 15, "2": 8, "1": 3 },
+    "bonusPerGoodFinding": 5,
+    "bonusCap": 10,
+    "clamp": [0, 100],
+    "grades": [
+      { "min": 85, "grade": "甲", "label": "优" },
+      { "min": 70, "grade": "乙", "label": "良" },
+      { "min": 55, "grade": "丙", "label": "中" },
+      { "min": 0,  "grade": "丁", "label": "差" }
+    ]
+  },
+
+  "todo": [
+    "二十四山可兼不可兼表(各派版本不一,需选定主流版并校对)",
+    "120 分金干支起始对宫与纳音表(待校对)",
+    "仙命纳音五行判定(依赖六十甲子纳音表)",
+    "非正库水口的借库/绝位变格扩展",
+    "宿度五行拨砂备选体系",
+    "玄空飞星扩展(M5,参考 Sudo-Biao/Chinese-Metaphysics-Platform)"
+  ]
+}
